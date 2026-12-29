@@ -1,0 +1,25 @@
+    chr_zero 27
+    chr_lit $27, $28, $29, $2A, $2B
+    chr_zero 1
+    chr_lit $2C, $2D
+    chr_zero 23
+    chr_lit $2E, $2F, $30, $31, $32, $33, $34, $35
+    chr_lit $36, $37, $38
+    chr_zero 21
+    chr_lit $39, $3A, $3B, $3C, $3D, $3E, $3F, $40
+    chr_lit $41, $42, $43
+    chr_zero 21
+    chr_lit $44, $45, $46
+    chr_zero 1
+    chr_lit $47
+    chr_zero 4
+    chr_lit $48
+    chr_zero 21
+    chr_lit $49, $4A, $4B, $4C, $4D, $4E, $4F, $50
+    chr_lit $51, $52, $53, $54, $55
+    chr_zero 19
+    chr_lit $56, $57, $58, $59, $5A, $5B, $5C, $5D
+    chr_lit $5E, $5F, $60, $61, $62
+    chr_zero 19
+    chr_lit $63, $43
+    chr_zero 101
