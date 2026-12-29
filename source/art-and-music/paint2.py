@@ -137,7 +137,9 @@ def paint(c,C,y0=0,x0=0,top=True):
         if X1==256:mid=256 if w<=7 else mid
         if c==4 and w<=7 and h<=4 and 735<=ys.min()+y0<=880:O[ys,xs]=WHT if round(mid/4)%2==0 else BLK;continue
         O[ys,xs]=(WL if k==FLT else WL if c==5 else WL if h>7 and k==F else WD if 0 else WL) if round(mid/8)%2==0 else BLK
-        if k==F and round(mid/8)%2==0:O[ys,xs]=WHT if c in(4,5,2) else WL
+        cy=ys.mean()+y0;cx=xs.mean()+x0   # race 2: pipes and the drain keep the wall colour
+        pipe=c==1 and ((600<cy<722 and cx>184) or (905<cy<1000 and cx>88) or (1015<cy<1068 and cx>196))
+        if (k==F or c in(1,3)) and not pipe and round(mid/8)%2==0:O[ys,xs]=WHT   # slopes: white and black like the flat floor
     # patterned floors: which of the two height steps fits their edge lines best
     for k,P in comps(SP,np.zeros((H,W),int)):
         ys,xs=P[:,0],P[:,1];dark=np.isin(C[ys,xs],(0x0F,0x06) if (C[ys,xs]==0x28).any() else (0x0F,));best=[]
@@ -183,6 +185,9 @@ def paint(c,C,y0=0,x0=0,top=True):
                 continue
             if k in(BLK,WHT) and v in(BLK,WHT) and lim>5:continue
             O[ys,xs]=v
+    if c==1 and top:   # two squares the outline hides: copy the black one above
+        for y,x in((101,176),(142,96)):
+            q=O[y:y+14,x:x+16]==BLK;t=O[y+12:y+26,x:x+16];t[q&(t==WHT)]=BLK
     return O
 def nescol(c,nt,atr,ph,p,img):
     out=np.zeros(img.shape,int)
