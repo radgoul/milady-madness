@@ -12,7 +12,7 @@ The game itself is not in here. You need your own copy of Marble Madness, and th
 
 **You need**
 
-1. Your own copy of **Marble Madness for the NES, the American version (1988)**, as a `.nes` file. Please don't ask for one here.
+1. Your own copy of **Marble Madness for the NES, the American version (1988)**, as a `.nes` file.
 2. [`MiladyMadness.bps`](MiladyMadness.bps) from this page: open it and press the download button.
 3. A free NES emulator, for example [Mesen](https://github.com/SourMesen/Mesen2).
 
