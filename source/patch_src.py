@@ -974,7 +974,7 @@ a='.ifdef VERSION_EU\n    jsr call_audio_tick\n.endif\n';assert s.count(a)==1;s=
 wr(p,s)
 s=rd('include/constants.inc');a='    SONG_TIMEOUT        = 9\n';assert s.count(a)==1;wr('include/constants.inc',s.replace(a,'    SONG_TITLE          = 8\n'+a))
 s=rd('src/bank2/screens.s')   # room under the 1984 line
-for o,n in (('$2367, screen_resource_08','$2347, screen_resource_08'),('$230B, screen_resource_06','$22EB, screen_resource_06'),('$230B, screen_resource_07','$22EB, screen_resource_07')):
+for o,n in (('$2367, screen_resource_08','$2327, screen_resource_08'),('$230B, screen_resource_06','$22EB, screen_resource_06'),('$230B, screen_resource_07','$22EB, screen_resource_07')):
     assert s.count(o)==1;s=s.replace(o,n)
 wr('src/bank2/screens.s',s)
 print('title ok')
